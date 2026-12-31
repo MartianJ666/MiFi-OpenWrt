@@ -1,12 +1,12 @@
 # MiFi-OpenWrt
 
-**作者 · MartianJ**　|　ASR1803 · Cortex-R5 · NOMMU　|　[GPL-2.0-only 与 MIT](LICENSING.md)
+|　ASR1803 · Cortex-R5 · NOMMU　|　[GPL-2.0-only 与 MIT](LICENSING.md)
 
 [English](README.en.md) · [硬件实测](docs/hardware.md) · [从源码构建](docs/build.md) · [启动流程](docs/architecture.md) · [验证记录](docs/verification.md)
 
 在一张 **ASR1803 / LBF1A_N10** 随身 Wi-Fi 主板上运行 Linux 和精简的 OpenWrt 用户空间。板上有 32 MiB DDR 和 8 MiB SPI NOR，CPU 是没有 MMU 的 Cortex-R5。
 
-这张板已经能断电后独立启动，使用 USB 串口上的公钥 SSH 登录，运行 `procd`、`ubus`、`netifd`、UCI 和 107 个 BusyBox 命令。无线芯片已能启动固件并用硬件中断回应版本查询。**还没有验证无线上网、热点或中继。**
+这张板已经能断电后独立启动，使用 USB 串口上的公钥 SSH 登录，运行 `procd`、`ubus`、`netifd`、UCI 和 107 个 BusyBox 命令。无线芯片已能启动固件并用硬件中断回应版本查询。
 
 > 开发预览 · 非官方移植 · 只提供源码
 >
@@ -39,6 +39,8 @@ python3 -IBu build.py ../asr-cache ../asr-output --compare
 ```
 
 在断网的 Ubuntu 24.04 环境中，使用预先核对过的归档从空目录构建，23 个输出与未配对的参考产物逐一匹配。[验证记录](docs/verification.md)列出了编译对比和实板测试的区别。
+
+全程使用GPT-6.3-Astra，感谢Tibo这几天天天重置不需要担心额度。Readme中除了这句话以外也都是Astra写的
 
 ## 从哪里读代码
 
