@@ -1,0 +1,27 @@
+--- a/mm/nommu.c
++++ b/mm/nommu.c
+@@ -590,16 +590,19 @@
+ {
+ 	VMA_ITERATOR(vmi, vma->vm_mm, vma->vm_start);
+ 
+-	vma_iter_config(&vmi, vma->vm_start, vma->vm_end);
+-	if (vma_iter_prealloc(&vmi, NULL)) {
++	/*
++	 * An exact-range NULL store can coalesce adjacent gaps. On 6.6
++	 * mas_preallocate() can account for a replacement without accounting
++	 * for this extra work. Use the same fallible store as vmi_shrink_vma,
++	 * while the caller holds mmap_write_lock. Keep the VMA and its file
++	 * interval intact if the tree cannot be updated.
++	 */
++	if (vma_iter_clear_gfp(&vmi, vma->vm_start, vma->vm_end, GFP_KERNEL)) {
+ 		pr_warn("Allocation of vma tree for process %d failed\n",
+ 		       current->pid);
+ 		return -ENOMEM;
+ 	}
+ 	cleanup_vma_from_mm(vma);
+-
+-	/* remove from the MM's tree and list */
+-	vma_iter_clear(&vmi);
+ 	return 0;
+ }
+ /*

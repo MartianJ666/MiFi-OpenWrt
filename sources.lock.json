@@ -1,0 +1,146 @@
+{
+  "busybox": {
+    "file": "busybox-1.37.0.tar.bz2",
+    "sha256": "3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4",
+    "urls": [
+      "https://busybox.net/downloads/busybox-1.37.0.tar.bz2",
+      "https://sources.openwrt.org/busybox-1.37.0.tar.bz2"
+    ]
+  },
+  "driver": {
+    "file": "friendlyarm-aic8800-17b18a83.tar.gz",
+    "sha256": "56312fda9b4be6b0c0737907bb9a412ca601ea6ea2c6ad3d8f5f960a7b44f5de",
+    "urls": [
+      "https://codeload.github.com/friendlyarm/aic8800/tar.gz/17b18a83234641f792113ebe5ccbdfef9799d702"
+    ]
+  },
+  "dropbear": {
+    "file": "dropbear-2026.95.tar.bz2",
+    "sha256": "931b8ed5e8f5493951af656bf0e52164e7cc49a073f8942fabb580472680ad36",
+    "urls": [
+      "https://matt.ucc.asn.au/dropbear/releases/dropbear-2026.95.tar.bz2",
+      "https://dropbear.nl/mirror/releases/dropbear-2026.95.tar.bz2",
+      "https://sources.openwrt.org/dropbear-2026.95.tar.bz2"
+    ]
+  },
+  "json-c": {
+    "commit": "0.18",
+    "file": "json-c-0.18-nodoc.tar.gz",
+    "recipe": "openwrt-24.10.8/package/libs/libjson-c/Makefile",
+    "sha256": "602cdefc1d2aab8318fc0814b7ce7d59e72514d4276ca3eff92f35f86cf1c160",
+    "urls": [
+      "https://sources.openwrt.org/json-c-0.18-nodoc.tar.gz",
+      "https://downloads.openwrt.org/sources/json-c-0.18-nodoc.tar.gz",
+      "https://s3.amazonaws.com/json-c_releases/releases/json-c-0.18-nodoc.tar.gz"
+    ]
+  },
+  "libnl-tiny": {
+    "commit": "c0df580adbd4d555ecc1962dbe88e91d75b67a4e",
+    "file": "libnl-tiny-2025.03.19~c0df580a.tar.zst",
+    "recipe": "openwrt-24.10.8/package/libs/libnl-tiny/Makefile",
+    "sha256": "1064a27824d99a93cbf8dbc808caf2cb277f1825b378ec6076d2ecfb8866a81f",
+    "urls": [
+      "https://sources.openwrt.org/libnl-tiny-2025.03.19~c0df580a.tar.zst",
+      "https://downloads.openwrt.org/sources/libnl-tiny-2025.03.19~c0df580a.tar.zst"
+    ]
+  },
+  "libubox": {
+    "commit": "49056d178f42da98048a5d4c23f83a6f6bc6dd80",
+    "file": "libubox-2025.07.23~49056d17.tar.zst",
+    "recipe": "openwrt-24.10.8/package/libs/libubox/Makefile",
+    "sha256": "51b48648a3a64eed74bcb1ab352aaad6ef7679a574df4445d2914b990aba5bbf",
+    "urls": [
+      "https://sources.openwrt.org/libubox-2025.07.23~49056d17.tar.zst",
+      "https://downloads.openwrt.org/sources/libubox-2025.07.23~49056d17.tar.zst"
+    ]
+  },
+  "linux": {
+    "file": "linux-6.6.144.tar.xz",
+    "sha256": "ec19b8307b495078cdc03749e63cb3802ac23cf6122c82eb9719feeb4557ecc3",
+    "urls": [
+      "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.6.144.tar.xz"
+    ]
+  },
+  "netifd": {
+    "commit": "7901e66c5f273bceee8981bc8a0c8b0e60945f60",
+    "file": "netifd-2025.05.23~7901e66c.tar.zst",
+    "recipe": "openwrt-24.10.8/package/network/config/netifd/Makefile",
+    "sha256": "8b85ec64e446ae065b1466c520b2d3aae329b6167221e425af903777278f557e",
+    "urls": [
+      "https://sources.openwrt.org/netifd-2025.05.23~7901e66c.tar.zst",
+      "https://downloads.openwrt.org/sources/netifd-2025.05.23~7901e66c.tar.zst"
+    ]
+  },
+  "openwrt": {
+    "file": "openwrt-24.10.8.tar.gz",
+    "sha256": "043b04b8e1c0a8647c51f9d07d684476888a867afd1543dd25b8bc46485d3e59",
+    "urls": [
+      "https://codeload.github.com/openwrt/openwrt/tar.gz/refs/tags/v24.10.8"
+    ]
+  },
+  "procd": {
+    "commit": "c59f2d801f6a1b3740a8f08b2fcfe3cfb274699a",
+    "file": "procd-2026.03.14~c59f2d80.tar.zst",
+    "recipe": "openwrt-24.10.8/package/system/procd/Makefile",
+    "sha256": "0f9dc9c9b72c24db277d649b625e2a33be04c7a9e89eb302e3b03e21ee842f1a",
+    "urls": [
+      "https://sources.openwrt.org/procd-2026.03.14~c59f2d80.tar.zst",
+      "https://downloads.openwrt.org/sources/procd-2026.03.14~c59f2d80.tar.zst"
+    ]
+  },
+  "regdb": {
+    "file": "wireless-regdb-2026.09.03.tar.xz",
+    "sha256": "b22e0901227b820cd1c280abe681a15b773a5103a5e10dc442e94ebb34cbf58d",
+    "urls": [
+      "https://www.kernel.org/pub/software/network/wireless-regdb/wireless-regdb-2026.09.03.tar.xz"
+    ]
+  },
+  "uClibc-ng": {
+    "file": "uClibc-ng-1.0.55.tar.xz",
+    "sha256": "5f7f3aafddb2ca08fb295be45561c0188407103d7446cfd264b9b822fed3ed2d",
+    "urls": [
+      "https://downloads.uclibc-ng.org/releases/1.0.55/uClibc-ng-1.0.55.tar.xz",
+      "https://sources.openwrt.org/uClibc-ng-1.0.55.tar.xz"
+    ]
+  },
+  "ubox": {
+    "commit": "85f1053019caf4cd333795760950235ee4529ba7",
+    "file": "ubox-2024.04.26~85f10530.tar.zst",
+    "recipe": "openwrt-24.10.8/package/system/ubox/Makefile",
+    "sha256": "9e3fb6ab94854405fb91626a673b0547a061582c552ce719691be1bc8818da6c",
+    "urls": [
+      "https://sources.openwrt.org/ubox-2024.04.26~85f10530.tar.zst",
+      "https://downloads.openwrt.org/sources/ubox-2024.04.26~85f10530.tar.zst"
+    ]
+  },
+  "ubus": {
+    "commit": "60e04048a0e2f3e33651c19e62861b41be4c290f",
+    "file": "ubus-2025.10.17~60e04048.tar.zst",
+    "recipe": "openwrt-24.10.8/package/system/ubus/Makefile",
+    "sha256": "2db028305ae58afe184bb01e51d3635898d84ffcd04308a73ce143c05fc7b2db",
+    "urls": [
+      "https://sources.openwrt.org/ubus-2025.10.17~60e04048.tar.zst",
+      "https://downloads.openwrt.org/sources/ubus-2025.10.17~60e04048.tar.zst"
+    ]
+  },
+  "uci": {
+    "commit": "16ff0badbde7e17ec3bd1f827ffe45922956cf86",
+    "file": "uci-2025.01.20~16ff0bad.tar.zst",
+    "recipe": "openwrt-24.10.8/package/system/uci/Makefile",
+    "sha256": "e91ee4a2c0baaafe1d8ccd5321de70a8412a50323b0b27bbc7ad145e77018a22",
+    "urls": [
+      "https://sources.openwrt.org/uci-2025.01.20~16ff0bad.tar.zst",
+      "https://downloads.openwrt.org/sources/uci-2025.01.20~16ff0bad.tar.zst"
+    ]
+  },
+  "udebug": {
+    "commit": "edeb4d6dc690acb476a47e6b11633b5632b08437",
+    "file": "udebug-2025.08.24~edeb4d6d.tar.zst",
+    "recipe": "openwrt-24.10.8/package/libs/udebug/Makefile",
+    "sha256": "5e7b713aa1bff3b6480d4bd94d607b9cafed787b3d1cb27513883c83e56b0273",
+    "urls": [
+      "https://sources.openwrt.org/udebug-2025.08.24~edeb4d6d.tar.zst",
+      "https://downloads.openwrt.org/sources/udebug-2025.08.24~edeb4d6d.tar.zst"
+    ]
+  }
+}

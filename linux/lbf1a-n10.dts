@@ -1,0 +1,132 @@
+/dts-v1/;
+/ {
+    #address-cells = <1>;
+    #size-cells = <1>;
+    lbf,n10-io2;
+    compatible = "lab,nz-r5-timer-test";
+    model = "Nezha LBF1A_N10 ASR1803 R5 USB lab";
+    chosen { bootargs = "rdinit=/init console=null loglevel=8 panic=0"; };
+    cpus {
+        #address-cells = <1>;
+        #size-cells = <0>;
+        cpu@0 { device_type = "cpu"; compatible = "arm,cortex-r5"; reg = <0>; };
+    };
+    memory@6000000 { device_type = "memory"; reg = <0x06000000 0x02000000>; };
+    reserved-memory {
+        #address-cells = <1>;
+        #size-cells = <1>;
+        ranges;
+        dma@7f80000 {
+            compatible = "shared-dma-pool";
+            reg = <0x07f80000 0x40000>;
+            no-map;
+            linux,dma-default;
+        };
+        params@7fc0000 { reg = <0x07fc0000 0x20000>; };
+        ramoops@7fe0000 {
+            compatible = "ramoops";
+            reg = <0x07fe0000 0x20000>;
+            record-size = <0x10000>;
+            console-size = <0x10000>;
+        };
+    };
+    intc: interrupt-controller@d4282000 {
+        compatible = "lab,nz-r5-intc";
+        reg = <0xd4282000 0x1000>;
+        interrupt-controller;
+        #address-cells = <0>;
+        #interrupt-cells = <1>;
+        mrvl,intc-nr-irqs = <64>;
+    };
+    timer@d4014000 {
+        compatible = "lab,nz-r5-timer";
+        reg = <0xd4014000 0x100>, <0xd4015034 4>;
+        interrupt-parent = <&intc>;
+        interrupts = <13>, <14>;
+        marvell,timer-fastclk-frequency = <3250000>;
+        marvell,timer-apb-frequency = <104000000>;
+        lab,keep-counter0;
+        clock-frequency = <32787>;
+    };
+    usbclk: usb-clock {
+        compatible = "fixed-clock";
+        #clock-cells = <0>;
+        clock-frequency = <480000000>;
+    };
+    usb@d4208100 {
+        compatible = "lab,nz-r5-mv-udc";
+        reg = <0xd4208100 0x300>, <0xd4207000 0x100>;
+        reg-names = "capregs", "phyregs";
+        clocks = <&usbclk>;
+        interrupt-parent = <&intc>;
+        interrupts = <44>;
+        dr_mode = "peripheral";
+        maximum-speed = "high-speed";
+    };
+
+    bringup {
+        compatible = "lbf,asr1803-bringup";
+        #address-cells = <1>;
+        #size-cells = <1>;
+        ranges;
+
+    gp: gpio@d4019000 {
+        compatible = "lbf,asr1803-gpio";
+        reg = <0xd4019000 0x1000>, <0xd401e000 0x330>, <0xd4015008 4>;
+        reg-names = "gpio", "mfp", "gate";
+        gpio-controller;
+        #gpio-cells = <2>;
+        lbf,led-mask = <0xcf>;
+    };
+    leds {
+        compatible = "gpio-leds";
+        led0 { label = "lbf:led0"; gpios = <&gp 0 1>; default-state = "off"; };
+        led1 { label = "lbf:led1"; gpios = <&gp 1 1>; default-state = "off"; };
+        led2 { label = "lbf:led2"; gpios = <&gp 2 1>; default-state = "off"; };
+        led3 { label = "lbf:led3"; gpios = <&gp 3 1>; default-state = "off"; };
+        led6 { label = "lbf:led6"; gpios = <&gp 6 1>; default-state = "off"; };
+        led7 { label = "lbf:led7"; gpios = <&gp 7 1>; default-state = "off"; };
+    };
+
+    twsi@d4037000 {
+        compatible = "lbf,asr1803-twsi2-ro";
+        reg = <0xd4037000 0x40>, <0xd403b028 4>;
+    };
+    mmc@d4280800 {
+        compatible = "lbf,asr1803-sdh1";
+        reg = <0xd4280800 0x200>, <0xd4282854 8>;
+        reg-names = "sdh1", "gates";
+        interrupt-parent = <&intc>;
+        interrupts = <39>;
+        bus-width = <1>;
+        clock-frequency = <208000000>;
+        max-frequency = <400000>;
+        non-removable;
+        no-mmc;
+        no-sd;
+        lbf,check-inherited-power;
+    };
+    rtc@d4010000 {
+        compatible = "lbf,asr1803-rtc-ro";
+        reg = <0xd4010000 0x100>, <0xd4015028 4>;
+        reg-names = "rtc", "gate";
+    };
+    tsen@d4013300 {
+        compatible = "lbf,asr1803-tsen-ro";
+        reg = <0xd4013300 0x3c>, <0xd401506c 4>;
+        reg-names = "tsen", "gate";
+    };
+    flash@80000000 {
+        compatible = "lbf,asr1803-nor-ro";
+        reg = <0x80000000 0x800000>, <0xd4282860 4>;
+        reg-names = "flash", "gate";
+    };
+    };
+
+    survey@d4015008 {
+        compatible = "lbf,asr1803-survey";
+        reg = <0xd4015008 4>, <0xd4015028 4>, <0xd401506c 4>, <0xd403b028 4>,
+              <0xd4282854 8>, <0xd4282860 4>, <0xd4019000 0x110>, <0xd401e000 0x330>,
+              <0xd4010000 4>, <0xd4013300 0x18>, <0xd4280800 0x100>;
+    };
+};
