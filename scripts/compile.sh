@@ -81,4 +81,22 @@ for mod in nz-net nz-wlan nz-notify nz-thermal nz-radiopwr nz-sdlink; do
     comm -23 "$O/$mod.imports" "$D/exports" > "$D/$mod.missing"
     test ! -s "$D/$mod.missing" || { cat "$D/$mod.missing"; exit 2; }
 done
+# Keep the optional radio tools outside the boot image.
+(
+    source "$X/use-sdk.sh"
+    source "$L/link.sh"
+    A=$D/owrt-n10-cli
+    T=$O
+    mkdir -p "$A"
+    cd "$A"
+    for tool in n10-wifi n10-link; do
+        cp "$X/$tool.c" .
+        $cc $flags -std=gnu11 -Wall -Wextra -Werror -c "$tool.c" -o "$tool.o"
+        linkapp "$tool" 65536 "$tool.o"
+    done
+)
+for mode in sta dual; do
+    bash "$X/wpa.sh" "$mode" < "$W/hostapd.tar.zst"
+    cp "$D/owrt-n10-wpa/$mode/wpa_supplicant" "$O/n10-wpa-$mode"
+done
 wc -c "$O/Image" "$O/bench.dtb"

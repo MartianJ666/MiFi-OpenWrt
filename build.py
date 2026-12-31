@@ -70,6 +70,8 @@ def prepare(dst, archives):
         if key in ("busybox", "dropbear", "uClibc-ng"):
             shutil.copyfile(path, app / path.name)
             checks.append(digest(path) + "  " + path.name + "\n")
+        elif key == "hostapd":
+            shutil.copyfile(path, dst / "wifi" / "hostapd.tar.zst")
         elif key == "openwrt":
             extract(path, dst / "owrt/release", lambda s: s.startswith((
                 "package/base-files/files/", "package/system/procd/files/",

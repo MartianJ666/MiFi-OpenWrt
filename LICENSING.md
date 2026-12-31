@@ -17,6 +17,7 @@ Copyright (c) 2026 MartianJ
 
 - Linux 6.6.144 的补丁保留原有作者和版权声明。构建时提取的 SHA-256 辅助函数保留 Linux 源文件的许可声明。
 - OpenWrt 24.10.8 配方决定用户空间依赖的版本。各组件、BusyBox 1.37.0、uClibc-ng 1.0.55 和 Dropbear 2026.95 沿用各自的上游许可。
+- `userspace/wpa.sh` 使用 OpenWrt 对应版本的 hostapd 源码包构建 wpa_supplicant，并链接 libnl-tiny。上游程序和库各自保留原有许可。
 - 无线适配基于 friendlyarm/aic8800 的 `17b18a83234641f792113ebe5ccbdfef9799d702` 提交，按需提取 C 文件和头文件，排除固件数组。签名监管数据库来自 wireless-regdb 2026.09.03。
 
 下载地址、归档名称和 SHA-256 见 [sources.lock.json](sources.lock.json)。分发编译结果前，请核对各组件的许可和对应源码要求。仓库不提供厂商固件、校准数据、商业工具或实板配对材料。

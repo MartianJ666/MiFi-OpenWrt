@@ -38,6 +38,8 @@ python3 -IBu build.py ../asr-cache ../asr-output --compare
 | `out/nz-io2.ko`、`out/nz-thermal.ko` | 板级外设、温度初始化 |
 | `out/cfg80211.ko`、`out/nz_bsp.ko`、`out/nz-net.ko` | 签名监管数据库支持、无线 BSP 和实验网卡驱动 |
 | `out/nz-wlan.ko`、`out/nz-notify.ko` | 固件通信模板和中断测试 |
+| `out/n10-wpa-sta`、`out/n10-wpa-dual` | 精简 wpa_supplicant，分别编入客户端和客户端加热点功能。双功能构建不代表可以同时开启两种模式 |
+| `out/n10-wifi`、`out/n10-link` | 接口检查与被动接收统计、限定在板上局域网地址的测试页 |
 | `result.json` | 每个参考输出的长度、SHA-256 和匹配标记 |
 | `kernel.log`、`radio.log` | 首次内核构建和替换网卡模块后的链接记录 |
 

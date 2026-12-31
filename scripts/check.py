@@ -79,11 +79,11 @@ def main():
         "userspace/rootfs.py": ["nz-placeholder-", "shake_256", "authorized_keys"],
     }.items():
         require(all(term.encode() in files[name] for term in flags), "configuration " + name)
-    require(len(lock()) == 16, "source lock")
+    require(len(lock()) == 17 and "hostapd" in lock(), "source lock")
     require(b"Version 2, June 1991" in files["LICENSE"], "GPLv2 license")
     require(b"Permission is hereby granted" in files["LICENSES/MIT.txt"], "MIT license")
     require(b"GPL-2.0-only" in files["LICENSING.md"] and b"MIT" in files["LICENSING.md"], "license map")
-    print(f"PASS {len(files)} files, 16 input pins, hashes, text, relative links, configuration and privacy checks")
+    print(f"PASS {len(files)} files, {len(lock())} input pins, hashes, text, relative links, configuration and privacy checks")
 
 if __name__ == "__main__":
     main()

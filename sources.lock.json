@@ -23,6 +23,14 @@
       "https://sources.openwrt.org/dropbear-2026.95.tar.bz2"
     ]
   },
+  "hostapd": {
+    "file": "hostapd-2024.09.15~5ace39b0.tar.zst",
+    "sha256": "43187d1ddd923970ef3821a0fe267880c2483f6f1a5acd0dd2d7906661ab1372",
+    "urls": [
+      "https://sources.openwrt.org/hostapd-2024.09.15~5ace39b0.tar.zst",
+      "https://downloads.openwrt.org/sources/hostapd-2024.09.15~5ace39b0.tar.zst"
+    ]
+  },
   "json-c": {
     "commit": "0.18",
     "file": "json-c-0.18-nodoc.tar.gz",
